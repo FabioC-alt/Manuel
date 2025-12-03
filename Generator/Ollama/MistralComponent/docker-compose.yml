@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    # Map port 11434 from the container to your host machine
+    ports:
+      - "11434:11434"
+    volumes:
+      # This volume persists models and data outside the container
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # Optional: Uncomment the deploy section to enable GPU support (requires NVIDIA Container Toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:
