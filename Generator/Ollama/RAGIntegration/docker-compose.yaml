@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # 1. Open WebUI Frontend Service
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui-mocked
+    ports:
+      - "3000:8080" # Host Port: 3000 -> Container Port: 8080
+    volumes:
+      - open-webui-data:/app/backend/data
+    environment:
+      - 'DISABLE_AUTH=true'
+      # Crucial: Configure WebUI to connect to the mock_backend service
+      # The URL uses the service name 'mock-backend' and the exposed port '8000'
+      - 'OPENAI_API_BASE_URL=http://mock-backend:8000/v1'
+      # You can set a dummy API key if the mock backend requires it (ours doesn't)
+      - 'OPENAI_API_KEY=not_needed_for_mock' 
+    restart: always
+    # Ensure the WebUI starts only after the mock backend is healthy
+    depends_on:
+      - mock-backend
+
+  # 2. Mock Backend Service
+  mock-backend:
+    build:
+      context: ./mock_backend # Build from the mock_backend directory
+      dockerfile: Dockerfile
+    container_name: mock-api-service
+    ports:
+      - "8000:8000" # Expose the internal container port for external testing
+    restart: always
+
+volumes:
+  open-webui-data:
+    driver: local

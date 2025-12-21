@@ -4,7 +4,7 @@ import time
 
 app = Flask(__name__)
 PORT = 8000
-STATIC_RESPONSE = "This is the predictable, static response from the mock backend! I always say this, regardless of your input."
+STATIC_RESPONSE = "This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input.This is the predictable, static response from the mock backend! I always say this, regardless of your input."
 MOCK_MODEL_NAME = "mock-model-static-response"
 
 def generate_completion_chunk(text):
@@ -26,7 +26,7 @@ def stream_mock_response():
     """Streams the STATIC_RESPONSE word by word."""
     for word in STATIC_RESPONSE.split(' '):
         yield generate_completion_chunk(word + ' ')
-        time.sleep(0.05) # Small delay for a more realistic stream effect
+        time.sleep(0.5) # Small delay for a more realistic stream effect
     
     # Final 'done' signal
     yield "data: [DONE]\n\n"
@@ -56,10 +56,11 @@ def chat_completions():
         
         response = Response(
             stream_with_contex(stream_mock_response()),
-            mimetype = 'text/event-strem'
+            mimetype = 'text/event-stream'
         )
         
         response.headers['Connection'] = 'keep-alive'
+        response.headers['Content-Type'] = 'text/event-stream'
         return response
         
     else:
